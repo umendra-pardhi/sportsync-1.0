@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Auction</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h2>Team Name:</h2>
+    <input id="teamName" placeholder="Team A" />
+    <button onclick="joinAuction()">Join</button>
+
+    <hr>
+
+    <h2 id="playerName">Player: -</h2>
+    <h3 id="basePrice">Base Price: -</h3>
+    <h3 id="currentBid">Current Bid: -</h3>
+    <h3 id="highestBidder">Highest Bidder: -</h3>
+    <h3 id="timer">Timer: -</h3>
+
+    <button onclick="bid(5)">+5</button>
+    <button onclick="bid(10)">+10</button>
+    <button onclick="bid(15)">+15</button>
+    <input id="customBid" placeholder="Custom +" />
+    <button onclick="custom()">Bid Custom</button>
+
+    <hr>
+
+    <h3>Start Auction (Admin Only)</h3>
+    <input id="player" placeholder='{"name":"Rohit","basePrice":100}' />
+    <button onclick="startPlayer()">Start Player</button>
+
+    <script>
+        const socket = io();
+        let teamName = "";
+
+        function joinAuction() {
+            teamName = document.getElementById("teamName").value;
+            socket.emit("joinAuction", teamName);
+        }
+
+        function startPlayer() {
+            const player = JSON.parse(document.getElementById("player").value);
+            socket.emit("startPlayerAuction", player);
+        }
+
+        function bid(amount) {
+            socket.emit("placeBid", amount);
+        }
+
+        function custom() {
+            const val = parseInt(document.getElementById("customBid").value);
+            if (!isNaN(val)) bid(val);
+        }
+
+        // --- Socket Listeners ---
+        socket.on("auctionStarted", (data) => {
+            document.getElementById("playerName").innerText = "Player: " + data.player.name;
+            document.getElementById("basePrice").innerText = "Base Price: " + data.player.basePrice;
+            document.getElementById("currentBid").innerText = "Current Bid: " + data.currentBid;
+        });
+
+        socket.on("newBid", (data) => {
+            document.getElementById("currentBid").innerText = "Current Bid: " + data.bid;
+            document.getElementById("highestBidder").innerText = "Highest Bidder: " + data.team;
+        });
+
+        socket.on("timeUpdate", (t) => {
+            document.getElementById("timer").innerText = "Timer: " + t;
+        });
+
+        socket.on("auctionEnded", (data) => {
+            alert(`Auction Ended!\nWinner: ${data.winner}\nPrice: ${data.price}`);
+        });
+    </script>
+</body>
+</html>

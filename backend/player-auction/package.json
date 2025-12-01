@@ -1,0 +1,19 @@
+{
+  "name": "player-auction",
+  "version": "1.0.0",
+  "description": "A player auction system where team leaders can bid on players in real-time.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "socket.io": "^4.0.0"
+  },
+  "devDependencies": {
+    "jest": "^26.6.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

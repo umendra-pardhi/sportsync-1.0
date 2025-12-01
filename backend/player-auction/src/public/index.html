@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Auction System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <h1>Player Auction</h1>
+        <div id="players"></div>
+        <div id="bid-section">
+            <h2>Place Your Bid</h2>
+            <input type="number" id="bid-amount" placeholder="Enter your bid" />
+            <button id="place-bid">Place Bid</button>
+        </div>
+        <div id="auction-status"></div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/client.js"></script>
+</body>
+</html>
